@@ -156,7 +156,7 @@ where
         match value.classify() {
             FpCategory::Nan | FpCategory::Infinite => self
                 .formatter
-                .write_null(&mut self.writer)
+                .write_f32(&mut self.writer, 0.0)
                 .map_err(Error::io),
             _ => self
                 .formatter
@@ -170,7 +170,7 @@ where
         match value.classify() {
             FpCategory::Nan | FpCategory::Infinite => self
                 .formatter
-                .write_null(&mut self.writer)
+                .write_f64(&mut self.writer, 0.0)
                 .map_err(Error::io),
             _ => self
                 .formatter
